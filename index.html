@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#064b2b">
   <meta name="description" content="Join TECoW — The Entrepreneurs Community of Wealth. Free registration is open for Enugu and surrounding states. Build, learn, connect and grow.">
-  <meta name="tecow-supabase-url" content="https://premiumad1.github.io/Tecow/">
-  <meta name="tecow-supabase-anon-key" content="sb_publishable_1A21J5mNg0dCGQHN77NBgQ_tM6QEYLZ">
   <title>TECoW | Build. Learn. Connect. Grow.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,14 +136,7 @@
       box-shadow: var(--shadow); border: 1px solid rgba(6,75,43,.08);
     }
     .video-wrap { position: relative; overflow: hidden; border-radius: 19px; background: #06190f; aspect-ratio: 16 / 9; }
-    .video-wrap iframe {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+    video { display: block; width: 100%; height: 100%; object-fit: contain; background: #06190f; }
     .video-caption { text-align: center; color: var(--muted); font-size: .9rem; padding: 17px 10px 8px; }
     .video-cta { text-align: center; padding: 28px 10px 16px; }
     .video-cta p { margin: 0 0 17px; font-weight: 700; color: var(--green); }
@@ -172,8 +163,6 @@
     footer { background:#022b19; color:rgba(255,255,255,.75); text-align:center; padding:30px 20px; font-size:.85rem; }
     footer strong { color:#fff; }
     .sticky-mobile { display:none; }
-
-.stats-section{background:#fff;text-align:center}.stats-inner h2{color:var(--green-deep);font:900 clamp(2rem,4vw,3.3rem)/1.15 Manrope,sans-serif;letter-spacing:-.045em;margin:18px auto 12px;max-width:780px}#registered-count{color:#d99a00;font-variant-numeric:tabular-nums}.stats-note{color:var(--muted);max-width:650px;margin:0 auto}.stats-mini{display:flex;justify-content:center;gap:16px;margin-top:28px;flex-wrap:wrap}.stats-mini div{min-width:190px;padding:17px 22px;border-radius:17px;background:#f2f7f2;border:1px solid rgba(6,75,43,.08);display:flex;flex-direction:column}.stats-mini strong{color:var(--green);font:900 1.7rem Manrope,sans-serif}.stats-mini span{color:var(--muted);font-size:.82rem}
     @media (max-width: 850px) {
       .hero-inner { grid-template-columns:1fr; gap:35px; padding-top:55px; }
       .hero-copy { max-width:680px; }
@@ -216,6 +205,9 @@
       html { scroll-behavior:auto; }
       *,*::before,*::after { transition:none !important; }
     }
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stats{padding:64px 18px;text-align:center;background:#fff}.stats h2{color:var(--green-deep);font-size:clamp(1.8rem,4vw,3rem)}#registered{color:#d99a00}
+.stats-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.stats-row div{background:var(--green-soft);border-radius:16px;padding:16px 24px;min-width:200px}.stats-row strong{display:block;font-size:1.7rem;color:var(--green)}
   </style>
 </head>
 <body>
@@ -270,14 +262,7 @@
         </div>
         <div class="video-card">
           <div class="video-wrap">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/3Hm7NV3Uo9Y"
-              title="TECoW — The Entrepreneurs Community of Wealth"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
+            <iframe src="https://www.youtube-nocookie.com/embed/3Hm7NV3Uo9Y" title="TECoW introduction" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
           <div class="video-caption">TECoW — The Entrepreneurs Community of Wealth</div>
           <div class="video-cta">
@@ -309,20 +294,25 @@
         <span class="free-pill">Registration is free</span>
         <h2>Your place in the TECoW community starts here.</h2>
         <p>If you are in Enugu or a surrounding state and would like to take part, complete the registration form below. It only takes a few minutes to express your interest.</p>
-        <a class="button" href="https://tally.so/r/4a2yBo" target="_blank" rel="noopener">OPEN REGISTRATION FORM <span aria-hidden="true">↗</span></a>
         <div class="form-shell">
           <iframe
-            src="https://tally.so/r/4a2yBo?transparentBackground=1"
+            id="tally-form" src="https://tally.so/r/4a2yBo?transparentBackground=1"
             title="TECoW free registration form"
             loading="lazy"
             allow="camera; microphone; autoplay; encrypted-media;"
           ></iframe>
-          <div class="form-fallback">If the form does not appear, <a href="https://tally.so/r/4a2yBo" target="_blank" rel="noopener">open the secure registration form here</a>.</div>
+          <div class="form-fallback">If the form does not appear, check your connection and refresh this page.</div>
         </div>
       </div>
     </section>
-
-    <section class="content-section stats-section" id="community-stats"><div class="section-inner stats-inner"><span class="free-pill" style="background:#eaf5ee;color:#064b2b;border-color:#dcebe0">Growing together</span><h2><span id="registered-count" aria-live="polite">—</span> people have registered so far.</h2><p class="stats-note">This total reflects completed registrations received and verified through the TECoW registration form.</p><div class="stats-mini"><div><strong id="visitor-count">—</strong><span>Unique page visitors</span></div><div><strong id="form-visit-count">—</strong><span>Form visits</span></div></div></div></section>
+  <section class="stats" aria-live="polite">
+      <h2><span id="registered">—</span> registered so far</h2>
+      <div class="stats-row">
+        <div><strong id="visitors">—</strong>Unique page visitors</div>
+        <div><strong id="formVisits">—</strong>Visitors who reached the form</div>
+      </div>
+      <p id="statsNote"></p>
+    </section>
   </main>
 
   <footer>
@@ -335,7 +325,31 @@
   </div>
 
   <script>
-  (()=>{const url=document.querySelector('meta[name="tecow-supabase-url"]').content,key=document.querySelector('meta[name="tecow-supabase-anon-key"]').content;const endpoint=url&&!url.includes('YOUR_')?url.replace(/\/$/,'')+'/functions/v1/track':null;let vid=localStorage.getItem('tecow_visitor_id');if(!vid){vid=crypto.randomUUID();localStorage.setItem('tecow_visitor_id',vid)}async function event(name){if(!endpoint||!key)return;try{await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify({event:name,visitor_id:vid}),keepalive:true})}catch(e){}}async function stats(){if(!endpoint||!key)return;try{const r=await fetch(endpoint,{headers:{'apikey':key,'Authorization':'Bearer '+key},cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();document.getElementById('registered-count').textContent=Number(d.registrations||0).toLocaleString();document.getElementById('visitor-count').textContent=Number(d.unique_visitors||0).toLocaleString();document.getElementById('form-visit-count').textContent=Number(d.form_visits||0).toLocaleString()}catch(e){document.querySelector('.stats-note').textContent='Registration totals are temporarily unavailable. Please use the form above.'}}event('landing_visit');const section=document.getElementById('register');if('IntersectionObserver'in window&&section){const o=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){event('form_visit');o.disconnect()}},{threshold:.15});o.observe(section)}document.querySelectorAll('a[href="#register"],a[href*="tally.so/r/4a2yBo"]').forEach(x=>x.addEventListener('click',()=>event('registration_cta_click')));stats();setInterval(stats,60000)})();
-  </script>
+(()=>{
+  const API='https://qzmggzoorimqiavbgihc.supabase.co/functions/v1/dynamic-api';
+  const uuid=()=>'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  let id;
+  try{id=localStorage.getItem('tecow_id')}catch(e){}
+  if(!id){id=uuid();try{localStorage.setItem('tecow_id',id)}catch(e){}}
+  const show=d=>{
+    for(const [el,k] of [['registered','registrations'],['visitors','visitors'],['formVisits','form_visits']])
+      document.getElementById(el).textContent=Number(d[k]).toLocaleString();
+    document.getElementById('statsNote').textContent='';
+  };
+  async function call(event){
+    try{
+      const r=await fetch(API,event?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,visitor_id:id})}:{cache:'no-store'});
+      if(!r.ok)throw new Error(r.status);
+      show(await r.json());
+    }catch(e){document.getElementById('statsNote').textContent='Counts are temporarily unavailable.';console.error(e)}
+  }
+  call('page');
+  const form=document.getElementById('tally-form');
+  const seen=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){call('form');seen.disconnect()}},{threshold:.15});
+  seen.observe(form);
+  addEventListener('message',e=>{if(e.origin==='https://tally.so'&&String(e.data).includes('Tally.FormSubmitted'))setTimeout(call,4000)});
+  setInterval(call,60000);
+})();
+</script>
 </body>
 </html>
